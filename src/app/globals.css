@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 24% 97%;
+  --foreground: 220 18% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 18% 12%;
+  --primary: 220 82% 56%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 202 82% 56%;
+  --accent-foreground: 220 18% 12%;
+  --muted: 220 16% 90%;
+  --muted-foreground: 220 10% 42%;
+  --border: 220 16% 86%;
+}
+
+.dark {
+  --background: 220 26% 8%;
+  --foreground: 210 40% 96%;
+  --card: 220 26% 10%;
+  --card-foreground: 210 40% 96%;
+  --primary: 210 96% 62%;
+  --primary-foreground: 220 26% 8%;
+  --accent: 182 76% 45%;
+  --accent-foreground: 220 26% 8%;
+  --muted: 220 18% 18%;
+  --muted-foreground: 220 10% 62%;
+  --border: 220 16% 20%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "ss01", "ss02";
+  min-height: 100vh;
+  background-image: radial-gradient(
+      circle at top,
+      rgba(90, 120, 255, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(circle at 20% 20%, rgba(45, 200, 190, 0.14), transparent 50%);
+  background-attachment: fixed;
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(90, 120, 255, 0.25);
+}
