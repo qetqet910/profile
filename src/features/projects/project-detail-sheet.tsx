@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { Project } from "@/data/projects";
 import { X, ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
+import { Link } from "next-view-transitions"; // Changed import
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { blurDataURL } from "@/lib/blur";
-import { useEffect } from "react";
 
 interface ProjectDetailSheetProps {
   project: Project;
@@ -149,14 +149,36 @@ export function ProjectDetailSheet({
 
                 {/* Links */}
                 <div className="flex gap-4 pt-8 border-t border-white/10">
-                     {project.links.map((link) => (
-                        <Button key={link.href} asChild size="lg" className="flex-1 text-base" variant={link.label.includes("Github") ? "outline" : "default"}>
-                            <a href={link.href} target="_blank" rel="noreferrer">
+                     {project.links.map((link) => {
+                        const isInternal = link.href.startsWith('/');
+                        const ButtonContent = (
+                            <>
                                 {link.label.includes("Github") ? <Github className="mr-2 h-5 w-5"/> : <ExternalLink className="mr-2 h-5 w-5"/>}
                                 {link.label}
-                            </a>
-                        </Button>
-                     ))}
+                            </>
+                        );
+
+                        return (
+                            <Button 
+                                key={link.href} 
+                                asChild 
+                                size="lg" 
+                                className="flex-1 text-base" 
+                                variant={link.label.includes("Github") ? "outline" : "default"}
+                                style={isInternal && project.slug === 'css-challenges' ? { viewTransitionName: 'challenges-gallery' } as React.CSSProperties : undefined}
+                            >
+                                {isInternal ? (
+                                    <Link href={link.href}>
+                                        {ButtonContent}
+                                    </Link>
+                                ) : (
+                                    <a href={link.href} target="_blank" rel="noreferrer">
+                                        {ButtonContent}
+                                    </a>
+                                )}
+                            </Button>
+                        );
+                     })}
                 </div>
 
             </div>

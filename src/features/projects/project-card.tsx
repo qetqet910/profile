@@ -23,6 +23,7 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-white/10 bg-black/40 backdrop-blur-md transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10"
       onClick={onClick}
+      style={{ viewTransitionName: project.slug === 'css-challenges' ? 'challenges-gallery' : 'none' } as React.CSSProperties}
     >
       {/* Image Section */}
       <div className="relative aspect-video w-full overflow-hidden bg-muted/20">

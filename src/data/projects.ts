@@ -21,81 +21,80 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "system-monitor",
-    title: "Tauri 기반 시스템 리소스 모니터asd",
+    slug: "notia",
+    title: "Notia: 생각 정리와 기억을 위한 노트",
     summary:
-      "Tauri와 React를 활용하여 구축한 고성능 데스크톱 애플리케이션입니다. 시스템 리소스 효율성과 네이티브 통합에 중점을 두었습니다.",
+      "가볍고 빠른 속도를 자랑하는 생산성 도구입니다. 태그 기반의 메모 관리와 스마트 알림 기능을 제공하여 저사양 환경에서도 쾌적하게 사용할 수 있습니다.",
     role: "개인 개발자",
-    stack: ["Tauri", "React", "Rust", "Tailwind"],
-    tags: ["데스크톱 앱", "성능 최적화", "네이티브"],
+    stack: ["React", "TypeScript", "Tauri", "Supabase", "Zustand", "TailwindCSS"],
+    tags: ["생산성", "데스크톱 앱", "오픈소스"],
     links: [
-      { label: "Github Repo", href: "https://github.com/qetqet910" },
-      { label: "Live Demo", href: "#" }
+      { label: "Github Repo", href: "https://github.com/qetqet910/Notia" },
     ],
-    images: ["/placeholder/preview.png"],
+    images: ["/placeholder/project-1.webp"],
     problem:
-      "기존의 Electron 기반 앱들은 과도한 RAM 사용량(800MB+)으로 인해 저사양 기기에서 사용자들의 불편을 초래했습니다.",
+      "기존의 노트 앱들은 기능이 많아지면서 무거워지거나, 단순한 메모를 위해 너무 많은 리소스를 사용하는 문제가 있었습니다.",
     solution:
-      "Rust의 안전성과 작은 번들 크기를 활용하기 위해 Tauri로 마이그레이션했습니다. 대규모 데이터 세트를 위해 가상화 리스트를 구현했습니다.",
+      "Tauri를 활용하여 네이티브 수준의 성능을 확보하고, Supabase를 통해 실시간 동기화를 구현했습니다. 불필요한 기능을 배제하고 핵심 경험에 집중했습니다.",
     result:
-      "설치 파일 크기를 120MB에서 4MB로 줄였으며, 메모리 사용량을 90% 이상 절감했습니다.",
+      "저사양 기기에서도 즉각적인 로딩과 부드러운 인터랙션을 제공하며, 웹과 데스크톱 어디서든 끊김 없는 사용자 경험을 완성했습니다.",
     architecture:
-      "UI와 비즈니스 로직을 분리하기 위해 Clean Architecture를 적용했습니다. 최소 지연 시간을 위해 IPC 통신 브릿지를 최적화했습니다.",
+      "Tauri + React 하이브리드 아키텍처를 채택했습니다. 로컬 우선 저장소 전략과 서버 동기화를 결합하여 오프라인 사용성을 보장합니다.",
     tradeoffs: [
-      "Tauri를 선택함으로써 Electron에 비해 플러그인 생태계가 좁아, 직접 Rust로 커스텀 구현이 필요한 부분이 많았습니다.",
-      "초기에는 Rust의 엄격한 타입 체크로 인해 개발 속도가 더뎠으나, 결과적으로 런타임 에러를 방지할 수 있었습니다."
+      "Tauri의 웹뷰 기반 특성상 네이티브 UI 컴포넌트 활용에 일부 제약이 있었으나, shadcn/ui로 커스텀 디자인 시스템을 구축하여 극복했습니다.",
+      "오프라인 동기화 로직 구현이 복잡했으나, 사용자 데이터의 안정성을 위해 필수적인 선택이었습니다."
     ]
   },
   {
-    slug: "public-admin-system",
-    title: "공공기관 통합 데이터 관리 플랫폼",
+    slug: "tauri-note-boilerplate",
+    title: "Tauri v2 Note App Boilerplate",
     summary:
-      "공공기관 및 민간 기업을 위한 대규모 웹서비스 구축 프로젝트입니다. 전자정부프레임워크를 기반으로 안정적인 시스템을 설계했습니다.",
-    role: "백엔드 개발자 (펜타코드)",
-    stack: ["Spring Boot", "JPA", "MariaDB", "eGovFramework"],
-    tags: ["공공기관", "빅데이터", "유지보수"],
+      "Tauri v2와 React 19를 기반으로 한 고성능 데스크톱 노트 앱 스타터 킷입니다. Notion 스타일의 에디터와 로컬 이미지 최적화 기능이 포함되어 있습니다.",
+    role: "오픈소스 메인테이너",
+    stack: ["Tauri v2", "React 19", "Rust", "CodeMirror 6", "TailwindCSS v4"],
+    tags: ["Boilerplate", "DevTool", "Rust"],
     links: [
-      { label: "Case Study", href: "#" }
+      { label: "Github Repo", href: "https://github.com/qetqet910/tauri-note-app-boilerplate" }
     ],
     images: ["/placeholder/project-2.jpg"],
     problem:
-      "기존의 레거시 시스템은 데이터 증가에 따른 쿼리 속도 저하와 복잡한 비즈니스 로직 관리의 어려움을 겪고 있었습니다.",
+      "Tauri 기반의 데스크톱 앱을 개발할 때, 파일 시스템 접근, 이미지 처리, 에디터 설정 등 반복적인 초기 세팅에 많은 시간이 소요됩니다.",
     solution:
-      "Spring Boot와 JPA를 도입하여 코드 가독성과 생산성을 높였으며, DB 인덱싱 최적화를 통해 쿼리 성능을 개선했습니다.",
+      "CodeMirror 6 기반의 강력한 마크다운 에디터와 Rust 기반의 이미지 최적화(WebP 변환) 파이프라인을 미리 구축하여 제공합니다.",
     result:
-      "기존 대비 데이터 처리 속도를 40% 향상시켰으며, 공공기관 보안 표준을 준수하는 견고한 시스템을 구축했습니다.",
+      "개발자들이 초기 설정 없이 바로 비즈니스 로직 구현에 집중할 수 있는 환경을 제공하며, Tauri v2의 최신 기능을 쉽게 활용할 수 있게 돕습니다.",
     architecture:
-      "Spring MVC 기반의 계층형 아키텍처를 사용했으며, 전자정부프레임워크 표준 가이드를 준수하여 확장성을 확보했습니다.",
+      "Frontend(React)와 Backend(Rust)가 명확히 분리된 구조입니다. Rust 백엔드에서 무거운 파일 처리 작업을 담당하여 프론트엔드의 부하를 줄였습니다.",
     tradeoffs: [
-      "최신 기술 도입과 기존 레거시(PHP) 시스템 간의 데이터 동기화 문제로 초기 설계에 많은 시간이 소요되었습니다.",
-      "표준 프레임워크 준수로 인해 자유로운 아키텍처 구성에는 제약이 있었으나, 유지보수 측면에서는 큰 이점을 얻었습니다."
+      "최신 버전(React 19, Tauri v2)을 채택하여 안정성 검증이 필요할 수 있으나, 최신 기술 스택의 이점을 선제적으로 제공하는 데 초점을 맞췄습니다.",
+      "특정 에디터(CodeMirror)에 의존성이 생기지만, 확장성과 커스터마이징 용이성을 고려하여 선택했습니다."
     ]
   },
   {
-    slug: "competition-award",
-    title: "기능경기대회 웹디자인 및 개발 수상작",
+    slug: "css-challenges",
+    title: "The Era of Pure CSS: 50+ Challenges",
     summary:
-      "디자인 감각과 기술적 완성도가 조화를 이룬 프로젝트로, 제한된 시간 내에 최적의 UX를 구현하는 데 집중했습니다.",
-    role: "메인 개발자 (기능반)",
-    stack: ["JavaScript", "PHP", "CSS3", "MySQL"],
-    tags: ["웹디자인", "수상작", "풀스택"],
+      "AI 이전 시대, 오직 HTML과 CSS만으로 웹의 표현 한계를 탐구했던 기록입니다. 50여 개의 데일리 퍼블리싱 작업을 3D 갤러리로 모았습니다.",
+    role: "Sole Developer",
+    stack: ["HTML5", "CSS3", "No JavaScript", "Daily Publishing"],
+    tags: ["CSS Art", "Experimental", "Gallery"],
     links: [
-      { label: "Awards Info", href: "#" }
+      { label: "View Collection", href: "/challenges" }
     ],
-    images: ["/placeholder/project-1.jpg"],
+    images: ["/placeholder/preview.png"],
     problem:
-      "대회 특성상 며칠이라는 짧은 시간 안에 기획부터 디자인, 개발까지 완벽하게 마무리해야 하는 고도의 집중력이 필요했습니다.",
+      "프레임워크와 라이브러리에 의존하다 보면 웹의 본질적인 구성 요소인 CSS와 HTML의 잠재력을 간과하기 쉽습니다.",
     solution:
-      "재사용 가능한 컴포넌트 구조를 미리 설계하고, Vanilla JS와 PHP를 활용하여 별도의 라이브러리 없이도 견고한 기능을 구현했습니다.",
+      "매일 하나의 주제를 정해 JavaScript 없이 오직 CSS의 선택자와 속성만으로 인터랙티브한 웹 요소를 구현했습니다.",
     result:
-      "인천 지방기능경기대회 1위(금메달)를 포함하여 다수의 대회에서 입상하며 기술력을 인정받았습니다.",
+      "CSS의 동작 원리를 깊이 이해하게 되었으며, 제약 사항 속에서 창의적인 해결책을 찾아내는 문제 해결 능력을 길렀습니다.",
     architecture:
-      "프론트엔드와 백엔드가 긴밀하게 연결된 모놀리식 구조이며, 사용자 경험을 극대화하기 위한 반응형 웹 디자인을 적용했습니다.",
+      "각 챌린지는 독립적인 HTML/CSS 파일로 구성되어 있으며, 외부 의존성 없이 브라우저의 네이티브 렌더링 엔진만을 활용합니다.",
     tradeoffs: [
-      "최신 프레임워크(React 등) 대신 순수 기술 위주로 구현해야 했으나, 이를 통해 웹의 기초 원리를 깊이 있게 이해할 수 있었습니다.",
-      "제한된 시간 내에 기능을 구현하기 위해 일부 복잡한 기능은 간소화하고 핵심 사용자 경험에 집중했습니다."
+      "JavaScript를 사용하지 않아 복잡한 상태 관리는 불가능했지만, 이를 통해 CSS Checkbox Hack 등 창의적인 우회 방법을 익혔습니다.",
+      "오래된 프로젝트들이라 최신 브라우저 정책(Samesite 등)이나 모바일 뷰포트 대응이 미흡할 수 있습니다."
     ]
-  }
+  },
 ];
 
 export const projectTags = Array.from(

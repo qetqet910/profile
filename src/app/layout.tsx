@@ -11,6 +11,8 @@ import { SkipLink } from "@/components/skip-link";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SmoothScroller } from "@/components/smooth-scroller";
 
+import { ViewTransitions } from "next-view-transitions";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -20,6 +22,11 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: ["프론트엔드", "개발자", "포트폴리오", "김현민", "Frontend", "Portfolio", "React", "Next.js"],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  icons: {
+    icon: "/placeholder/profile.png",
+    shortcut: "/placeholder/profile.png",
+    apple: "/placeholder/profile.png",
+  },
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "white" },
     { media: "(prefers-color-scheme: dark)", color: "black" },
@@ -51,23 +58,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" className="dark" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans text-foreground antialiased",
-          GeistSans.variable,
-          GeistMono.variable
-        )}
-      >
-          <SmoothScroller>
-            <SkipLink />
-            <ScrollProgress />
-            <SiteHeader />
-            <main id="main-content" className="relative z-10">{children}</main>
-            <Footer />
-            <Toaster richColors closeButton />
-          </SmoothScroller>
-      </body>
-    </html>
+    <ViewTransitions>
+      <html lang="ko" className="dark" suppressHydrationWarning>
+        <body
+          className={cn(
+            "min-h-screen bg-background font-sans text-foreground antialiased",
+            GeistSans.variable,
+            GeistMono.variable
+          )}
+        >
+            <SmoothScroller>
+              <SkipLink />
+              <ScrollProgress />
+              <SiteHeader />
+              <main id="main-content" className="relative z-10">{children}</main>
+              <Footer />
+              <Toaster richColors closeButton />
+            </SmoothScroller>
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

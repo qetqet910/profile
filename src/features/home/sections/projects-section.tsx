@@ -5,6 +5,7 @@ import { projects, Project } from "@/data/projects";
 import { ProjectDetailSheet } from "@/features/projects/project-detail-sheet";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

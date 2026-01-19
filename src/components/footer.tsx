@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Github, Mail, ArrowUpRight } from "lucide-react";
+import { Github, Mail, Linkedin } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -28,6 +28,11 @@ export function Footer() {
              <Button variant="outline" size="icon" className="rounded-full border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-colors" asChild>
                 <Link href="https://github.com/qetqet910" target="_blank" aria-label="Github">
                   <Github className="h-4 w-4" />
+                </Link>
+             </Button>
+                          <Button variant="outline" size="icon" className="rounded-full border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-colors" asChild>
+                <Link href="https://www.linkedin.com/in/hyeonmin-kim-5386643a1" target="_blank" aria-label="LinkedIn">
+                  <Linkedin className="h-4 w-4" />
                 </Link>
              </Button>
              <Button variant="outline" size="icon" className="rounded-full border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-colors" asChild>

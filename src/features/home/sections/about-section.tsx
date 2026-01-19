@@ -2,9 +2,18 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { Timeline } from "@/components/timeline";
 import SkillsChart from "@/components/skills-chart";
 import { Award, CheckCircle2, Trophy } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const awards = [
   { title: "인천 지방기능경기대회 웹디자인 및 개발 1위 (금메달)", date: "2022.04" },
@@ -108,7 +117,33 @@ export function AboutSection() {
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
                     <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4">Skill Proficiency</h3>
-                    <h4 className="font-display text-3xl font-bold">Tech Stack Board</h4>
+                    <div className="flex items-center gap-2">
+                      <h4 className="font-display text-3xl font-bold">Tech Stack Board</h4>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="ghost" size="sm" className="h-6 text-xs text-muted-foreground px-2">
+                            Algorithm
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-[425px]">
+                          <DialogHeader>
+                            <DialogTitle>Baekjoon Badge</DialogTitle>
+                          </DialogHeader>
+                          <a target="_blank" href="https://www.acmicpc.net/user/qetqet910">
+                            <div className="flex justify-center p-4">
+                              <Image 
+                                src="http://mazassumnida.wtf/api/v2/generate_badge?boj=qetqet910" 
+                                alt="qetqet910's Baekjoon Badge"
+                                width={350}
+                                height={150}
+                                className="max-w-full h-auto"
+                                unoptimized
+                              />
+                            </div>                          
+                          </a>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
                 </div>
                 <p className="text-sm text-muted-foreground max-w-md">
                     프로젝트의 성격에 맞춰 최적의 기술을 선택하고 활용합니다. 
