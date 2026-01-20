@@ -22,9 +22,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "notia",
-    title: "Notia: 생각 정리와 기억을 위한 노트",
+    title: "Notia: 기억의 조각을 연결하세요",
     summary:
-      "가볍고 빠른 속도를 자랑하는 생산성 도구입니다. 태그 기반의 메모 관리와 스마트 알림 기능을 제공하여 저사양 환경에서도 쾌적하게 사용할 수 있습니다.",
+      "앱(캘린더, 메모장, TodoList의 전환 비용이 크다고 생각해 그것을 줄이기 위해 고안하여 만든 웹앱",
     role: "개인 개발자",
     stack: ["React", "TypeScript", "Tauri", "Supabase", "Zustand", "TailwindCSS"],
     tags: ["생산성", "데스크톱 앱", "오픈소스"],
@@ -33,11 +33,11 @@ export const projects: Project[] = [
     ],
     images: ["/placeholder/project-1.webp"],
     problem:
-      "기존의 노트 앱들은 기능이 많아지면서 무거워지거나, 단순한 메모를 위해 너무 많은 리소스를 사용하는 문제가 있었습니다.",
+      "개발 당시 군인이였기에 매일매일 뒤쳐지지 않게 할 일을 기록하였고, 사지방에서 쓸 수 있는 저사양 + 고성능의 통합 메모앱의 필요성을 느꼈습니다",
     solution:
       "Tauri를 활용하여 네이티브 수준의 성능을 확보하고, Supabase를 통해 실시간 동기화를 구현했습니다. 불필요한 기능을 배제하고 핵심 경험에 집중했습니다.",
     result:
-      "저사양 기기에서도 즉각적인 로딩과 부드러운 인터랙션을 제공하며, 웹과 데스크톱 어디서든 끊김 없는 사용자 경험을 완성했습니다.",
+      "저사양 기기에서도 즉각적인 로딩과 부드러운 인터랙션을 제공하며, 웹과 데스크톱 어디서든 끊김 없는 통합 노트 웹/앱 완성했습니다.",
     architecture:
       "Tauri + React 하이브리드 아키텍처를 채택했습니다. 로컬 우선 저장소 전략과 서버 동기화를 결합하여 오프라인 사용성을 보장합니다.",
     tradeoffs: [
@@ -58,11 +58,11 @@ export const projects: Project[] = [
     ],
     images: ["/placeholder/project-2.jpg"],
     problem:
-      "Tauri 기반의 데스크톱 앱을 개발할 때, 파일 시스템 접근, 이미지 처리, 에디터 설정 등 반복적인 초기 세팅에 많은 시간이 소요됩니다.",
+      "Tauri + CodeMirror 6 기반의 데스크톱 앱을 개발할 때, 파일 시스템 접근, 이미지 처리, 에디터 설정 등 반복적인 초기 세팅에 많은 시간이 소요됩니다.",
     solution:
       "CodeMirror 6 기반의 강력한 마크다운 에디터와 Rust 기반의 이미지 최적화(WebP 변환) 파이프라인을 미리 구축하여 제공합니다.",
     result:
-      "개발자들이 초기 설정 없이 바로 비즈니스 로직 구현에 집중할 수 있는 환경을 제공하며, Tauri v2의 최신 기능을 쉽게 활용할 수 있게 돕습니다.",
+      "개발자들이 복잡한 라이브러리의 초기 설정 없이 바로 비즈니스 로직 구현에 집중할 수 있는 환경을 제공하며, Tauri v2의 최신 기능을 쉽게 활용할 수 있게 돕습니다.",
     architecture:
       "Frontend(React)와 Backend(Rust)가 명확히 분리된 구조입니다. Rust 백엔드에서 무거운 파일 처리 작업을 담당하여 프론트엔드의 부하를 줄였습니다.",
     tradeoffs: [
