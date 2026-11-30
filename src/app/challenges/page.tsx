@@ -25,9 +25,7 @@ export default function ChallengesPage() {
           </div>
         </div>
 
-        <div style={{ viewTransitionName: 'challenges-gallery' } as React.CSSProperties}>
-          <ChallengeGallery />
-        </div>
+        <ChallengeGallery />
         
         <div className="mt-16 text-center">
             <p className="text-sm text-muted-foreground">

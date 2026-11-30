@@ -1,52 +1,35 @@
-"use client";
+import { siteConfig } from "@/lib/site";
+import { Section } from "@/components/section";
 
-import { ContactForm } from "@/components/contact-form";
-import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+const rows = [
+  { label: "Email", value: siteConfig.links.email, href: `mailto:${siteConfig.links.email}` },
+  { label: "GitHub", value: "github.com/qetqet910", href: siteConfig.links.github },
+  { label: "LinkedIn", value: "linkedin.com/in/hyeonmin-kim-sap", href: siteConfig.links.linkedin }
+];
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      <div className="container px-6 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
-            Ready to <span className="text-primary">Coffeechat?</span>
-          </h2>
-          <p className="text-md text-muted-foreground max-w-2xl mx-auto">
-            저와 대화를 해보고 싶은 마음이 있으신가요?<br className="hidden md:block"/>
-            언제든지 편하게 연락주세요. 배우는 자세로 임하겠습니다.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-1 gap-12">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-secondary/5 border border-white/5 rounded-3xl p-8 md:p-12 backdrop-blur-sm"
-            >
-                <ContactForm />
-                
-                <div className="mt-8 pt-8 border-t border-white/5 text-center">
-                    <p className="text-sm text-muted-foreground mb-4">Or send me an email directly</p>
-                    <a 
-                        href="mailto:haemmin48@gmail.com" 
-                        className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors font-medium"
-                    >
-                        <Mail className="w-4 h-4" />
-                        haemmin48@gmail.com
-                    </a>
-                </div>
-            </motion.div>
-        </div>
-      </div>
-    </section>
+    <Section id="contact" title="연락">
+      <p className="max-w-xl leading-relaxed text-foreground/80">
+        ERP, 업무용 데스크톱 앱, 웹 프론트엔드 이야기라면 편하게 연락 주세요.
+      </p>
+      <dl className="mt-8 space-y-3">
+        {rows.map((row) => (
+          <div key={row.label} className="grid grid-cols-[6rem_1fr] gap-4 md:grid-cols-[10rem_1fr] md:gap-8">
+            <dt className="text-sm text-muted-foreground">{row.label}</dt>
+            <dd className="min-w-0 break-all">
+              <a
+                href={row.href}
+                target={row.href.startsWith("http") ? "_blank" : undefined}
+                rel={row.href.startsWith("http") ? "noreferrer" : undefined}
+                className="font-medium hover:text-primary hover:underline"
+              >
+                {row.value}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 }
