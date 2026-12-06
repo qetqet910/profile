@@ -1,4 +1,6 @@
-export const challenges = [
+// 각 작품은 Netlify에 올려 둔 독립 페이지다. 목록에는 미리 찍어 둔 썸네일(public/challenges/NN.webp)만 쓰고,
+// 실제 페이지는 사용자가 열었을 때만 불러온다. 썸네일은 이 순서(1부터)와 파일 번호가 같다.
+const urls = [
   "https://ubiquitous-biscotti-6ab69c.netlify.app",
   "https://admiring-williams-93ee52.netlify.app",
   "https://wizardly-mcnulty-443ed1.netlify.app",
@@ -33,7 +35,6 @@ export const challenges = [
   "https://awesome-lalande-419ad7.netlify.app",
   "https://chaldduk.netlify.app",
   "https://hangeulday.netlify.app",
-  "https://jyeongmin.netlify.app",
   "https://happy-colden-264b98.netlify.app",
   "https://unruffled-heisenberg-a35ee1.netlify.app",
   "https://stoic-agnesi-3983c1.netlify.app",
@@ -52,25 +53,9 @@ export const challenges = [
   "https://just-daily.netlify.app",
   "https://relaxed-nightingale-43669e.netlify.app",
   "https://friendly-clarke-4d201d.netlify.app"
-].map(url => {
-  const hostname = new URL(url).hostname;
-  const subdomain = hostname.split('.')[0];
-  
-  const nameParts = subdomain.split('-');
-  
-  let displayName = subdomain;
-  if (nameParts.length > 2) {
-      const lastPart = nameParts[nameParts.length - 1];
-      if (/^[0-9a-f]{6}$/.test(lastPart)) {
-          nameParts.pop();
-      }
-  }
-  
-  displayName = nameParts.map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+];
 
-  return {
-    url,
-    title: displayName,
-    id: subdomain
-  };
+export const challenges = urls.map((url, i) => {
+  const no = String(i + 1).padStart(2, "0");
+  return { id: no, no: i + 1, label: `No. ${no}`, url, thumb: `/challenges/${no}.webp` };
 });

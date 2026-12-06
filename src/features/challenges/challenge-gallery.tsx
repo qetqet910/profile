@@ -1,158 +1,140 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Loader2, X } from "lucide-react";
 import { challenges } from "@/data/challenges";
 
+// 목록은 이미지만 불러온다. 작품(iframe)은 눌렀을 때 하나만 연다.
 export function ChallengeGallery() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isIframeLoading, setIsIframeLoading] = useState(true);
+  const [open, setOpen] = useState<number | null>(null);
+  const lastTrigger = useRef<HTMLElement | null>(null);
 
-  // Reset loading state when slide changes
-  useEffect(() => {
-    setIsIframeLoading(true);
-  }, [currentIndex]);
-
-  const paginate = (newDirection: number) => {
-    setCurrentIndex((prevIndex) => {
-      let nextIndex = prevIndex + newDirection;
-      if (nextIndex < 0) nextIndex = challenges.length - 1;
-      if (nextIndex >= challenges.length) nextIndex = 0;
-      return nextIndex;
-    });
-  };
-
-  const getIndex = (offset: number) => {
-    let index = currentIndex + offset;
-    if (index < 0) index = challenges.length + index;
-    if (index >= challenges.length) index = index % challenges.length;
-    return index;
-  };
-
-  // Visible indices: prev, current, next
-  const visibleIndices = [-1, 0, 1];
+  const close = useCallback(() => {
+    setOpen(null);
+    lastTrigger.current?.focus();
+  }, []);
 
   return (
-    <div className="relative w-full h-[700px] flex flex-col items-center justify-center py-10 overflow-hidden">
-      {/* Cards Container */}
-      <div className="relative w-full max-w-[1600px] h-[500px] flex items-center justify-center perspective-1000">
-        <AnimatePresence initial={false} mode="popLayout">
-          {visibleIndices.map((offset) => {
-            const index = getIndex(offset);
-            const challenge = challenges[index];
-            const isCenter = offset === 0;
+    <>
+      <ul className="edge grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+        {challenges.map((item, i) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              onClick={(event) => {
+                lastTrigger.current = event.currentTarget;
+                setOpen(i);
+              }}
+              className="pressable group block w-full border-2 border-rule text-left hover:border-accent"
+              aria-label={`${item.label} 열기`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.thumb}
+                alt=""
+                width={800}
+                height={500}
+                loading={i < 8 ? "eager" : "lazy"}
+                decoding="async"
+                className="block aspect-[8/5] w-full bg-bg object-cover"
+              />
+              <span className="flex items-center justify-between px-3 py-2 text-sm font-bold tabular-nums">
+                {item.label}
+                <span className="text-soft transition-colors group-hover:text-accent">열기</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-            return (
-              <motion.div
-                key={`${index}-${offset}`} // Unique key for position
-                initial={{
-                    scale: 0.8,
-                    x: offset * 800, // Increased spacing for wider cards
-                    opacity: 0,
-                    zIndex: 0,
-                    rotateY: offset * 45
-                }}
-                animate={{
-                    scale: isCenter ? 1 : 0.85,
-                    x: offset * (isCenter ? 0 : 750), // Adjusted spacing
-                    opacity: isCenter ? 1 : 0.4,
-                    zIndex: isCenter ? 10 : 5,
-                    rotateY: isCenter ? 0 : offset * 25,
-                    filter: isCenter ? 'blur(0px)' : 'blur(2px)'
-                }}
-                transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 30,
-                    opacity: { duration: 0.4 }
-                }}
-                className={`absolute w-[90%] md:w-[80%] lg:w-[75%] h-full rounded-2xl bg-background border border-border shadow-2xl overflow-hidden ${isCenter ? 'cursor-default' : 'cursor-pointer'}`}
-                onClick={() => {
-                    if (!isCenter) paginate(offset);
-                }}
-              >
-                {/* Content */}
-                <div className="w-full h-full relative group bg-secondary/10">
-                  {/* Load iframe ONLY for center card to optimize performance */}
-                  {isCenter ? (
-                    <>
-                        {isIframeLoading && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-secondary/5 backdrop-blur-sm z-20 transition-opacity duration-300">
-                                <div className="flex flex-col items-center gap-3 p-4 rounded-xl bg-background/80 border border-white/10 shadow-lg backdrop-blur-md">
-                                    <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                                    <span className="text-xs text-muted-foreground font-mono">Loading Preview...</span>
-                                </div>
-                            </div>
-                        )}
-                        <iframe
-                          src={challenge.url}
-                          title={challenge.title}
-                          className={`w-full h-full border-0 transition-opacity duration-500 ${isIframeLoading ? 'opacity-0' : 'opacity-100'}`}
-                          loading="lazy"
-                          onLoad={() => setIsIframeLoading(false)}
-                        />
-                    </>
-                  ) : (
-                    /* Placeholder for side cards */
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-secondary/20 to-secondary/5 p-8 text-center select-none">
-                        <h3 className="text-2xl font-bold text-muted-foreground mb-4">{challenge.title}</h3>
-                        <p className="text-sm text-muted-foreground/50">Click to view</p>
-                    </div>
-                  )}
+      {open !== null ? <Viewer index={open} onIndex={setOpen} onClose={close} /> : null}
+    </>
+  );
+}
 
-                  {/* Overlay for Center Card Info */}
-                  {isCenter && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 pointer-events-none">
-                        <div className="pointer-events-auto">
-                            <h3 className="text-3xl font-bold text-white mb-2">{challenge.title}</h3>
-                            <div className="flex items-center justify-between mt-4">
-                                <span className="text-white/70 font-mono">
-                                    #{index + 1} / {challenges.length}
-                                </span>
-                                <Button 
-                                    size="sm" 
-                                    variant="secondary" 
-                                    asChild
-                                    className="gap-2"
-                                >
-                                    <a href={challenge.url} target="_blank" rel="noopener noreferrer">
-                                        Open Fullscreen <ExternalLink className="w-4 h-4" />
-                                    </a>
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
+function Viewer({
+  index,
+  onIndex,
+  onClose
+}: {
+  index: number;
+  onIndex: (index: number) => void;
+  onClose: () => void;
+}) {
+  const item = challenges[index];
+  const [loaded, setLoaded] = useState(false);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  const go = useCallback(
+    (step: number) => {
+      setLoaded(false);
+      onIndex((index + step + challenges.length) % challenges.length);
+    },
+    [index, onIndex]
+  );
+
+  useEffect(() => {
+    closeButton.current?.focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      else if (event.key === "ArrowLeft") go(-1);
+      else if (event.key === "ArrowRight") go(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.label}, ${challenges.length}개 중 ${item.no}번째`}
+      className="sheet-ink fixed inset-0 z-50 flex flex-col"
+    >
+      <div className="edge flex items-center justify-between gap-4 border-b-2 border-rule py-3">
+        <p className="font-bold tabular-nums">
+          {item.label} <span className="text-soft">/ {challenges.length}</span>
+        </p>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => go(-1)} aria-label="이전 작품" className="button-line px-3">
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label="다음 작품" className="button-line px-3">
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className="button-line">
+            새 탭에서 열기 <ExternalLink className="size-4" aria-hidden />
+          </a>
+          <button ref={closeButton} type="button" onClick={onClose} aria-label="닫기" className="button-line px-3">
+            <X className="size-5" aria-hidden />
+          </button>
+        </div>
       </div>
 
-      {/* Controls */}
-      <div className="flex items-center gap-6 mt-12 z-20">
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded-full h-14 w-14 border-2"
-          onClick={() => paginate(-1)}
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </Button>
-        <div className="px-6 py-2 rounded-full bg-secondary/50 border border-white/10 font-mono text-sm">
-            {currentIndex + 1} / {challenges.length}
-        </div>
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded-full h-14 w-14 border-2"
-          onClick={() => paginate(1)}
-        >
-          <ChevronRight className="h-6 w-6" />
-        </Button>
+      <div className="relative min-h-0 flex-1 bg-white">
+        {!loaded ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-ink text-paper">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={item.thumb} alt="" className="absolute inset-0 size-full object-contain opacity-40" />
+            <Loader2 className="relative size-8 animate-spin" aria-label="불러오는 중" />
+          </div>
+        ) : null}
+        <iframe
+          key={item.id}
+          src={item.url}
+          title={item.label}
+          sandbox="allow-scripts allow-same-origin"
+          onLoad={() => setLoaded(true)}
+          className="block size-full border-0"
+        />
       </div>
     </div>
   );

@@ -1,19 +1,20 @@
-import { Hero } from "@/features/home/sections/hero";
-import { ExperienceSection } from "@/features/home/sections/experience-section";
-import { ProjectsSection } from "@/features/home/sections/projects-section";
-import { SkillsSection } from "@/features/home/sections/skills-section";
-import { BackgroundSection } from "@/features/home/sections/background-section";
-import { ContactSection } from "@/features/home/sections/contact-section";
+import { Hero } from "@/features/home/hero";
+import { Journey } from "@/features/home/journey";
+import { Projects } from "@/features/home/projects";
+import { Archive, Background } from "@/features/home/records";
+import { Skills } from "@/features/home/skills";
+import { Contact } from "@/features/home/contact";
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6">
+    <>
       <Hero />
-      <ExperienceSection />
-      <ProjectsSection />
-      <SkillsSection />
-      <BackgroundSection />
-      <ContactSection />
-    </div>
+      <Journey />
+      <Projects />
+      <Archive />
+      <Skills />
+      <Background />
+      <Contact />
+    </>
   );
 }

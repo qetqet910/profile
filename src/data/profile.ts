@@ -18,20 +18,13 @@ export const experiences: Experience[] = [
     location: "서울",
     summary:
       "SAP Business One 애드온 개발과 유지보수를 맡고 있습니다. 고객사 요구사항에 맞춰 화면과 업무 로직을 만들고, 팀 개발 인프라도 함께 다룹니다.",
-    tags: ["SAP Business One", "C#", "SAP HANA", "AX Engineer"]
-  },
-  {
-    company: "대한민국 공군",
-    role: "통신항법정비병",
-    type: "병장 만기 전역",
-    period: "2024.02 – 2025.11",
-    location: "수원",
-    summary: "F-5 전투기 통신·항법 계통 정비를 지원했습니다.",
     bullets: [
-      "F-5 전투기 비행 전 점검(PR) 지원 및 조기 출근, 야근 수행",
-      "항공기 통신·항법 계통(RT-1505, TACAN) 기본 점검 지원",
-      "국군군수통합체계(DELIS)를 활용한 F-5 정비 자재 관리 및 이력 확인"
-    ]
+      "리스자산 모듈, 운송비 모듈 개발",
+      "웹전표와 그룹웨어 전자결재 연동 담당",
+      "DB 통합 프로젝트의 웹앱 개발 (진행 중)",
+      "개발 도구 제작: UDT·UDF·UDO 생성기(WPF), 도구 런처"
+    ],
+    tags: ["SAP Business One", "C#", "SAP HANA", "AX Engineer"]
   },
   {
     company: "펜타코드(PENTACHORD)",
@@ -40,7 +33,7 @@ export const experiences: Experience[] = [
     period: "2021.08 – 2023.02",
     location: "인천",
     summary:
-      "응용 소프트웨어를 개발·공급하는 웹 SI 업체에서 고등학교 현장실습생으로 일했습니다. 공공기관과 민간 기업 웹서비스 구축·유지보수에 참여했습니다.",
+      "응용 소프트웨어를 개발·공급하는 웹 SI 업체에서 고등학교 현장실습생으로 일했습니다.",
     tags: ["PHP", "Java", "Spring Boot", "JPA", "전자정부프레임워크"]
   }
 ];

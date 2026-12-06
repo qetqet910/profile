@@ -1,11 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
-import { Footer } from "@/components/footer";
 import { SkipLink } from "@/components/skip-link";
 
 export const metadata: Metadata = {
@@ -54,23 +51,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f131a"
+  themeColor: "#131513"
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className="dark">
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans text-foreground antialiased",
-          GeistSans.variable,
-          GeistMono.variable
-        )}
-      >
+    <html lang="ko">
+      <body className="font-sans">
         <SkipLink />
         <SiteHeader />
         <main id="main-content">{children}</main>
-        <Footer />
       </body>
     </html>
   );
